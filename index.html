@@ -34,7 +34,7 @@
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="google-site-verification" content="eqRPYVzeCH4ZamVrNHzqaEGGXmcvnf5cdkF84Kxyel0">
 
-<!-- Icons — using your real logo URL -->
+<!-- Icons — same logo URL used sitewide -->
 <link rel="icon" type="image/svg+xml" href="https://projectlearners.netlify.app/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="https://projectlearners.netlify.app/apple-touch-icon.png">
 <link rel="manifest" href="https://projectlearners.netlify.app/site.webmanifest">
@@ -48,7 +48,9 @@
 
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WQQP2LQQ');</script>
-<script>
+
+  
+  <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
@@ -65,11 +67,14 @@
       "name": "Project Learners",
       "url": "https://projectlearners.netlify.app/",
       "logo": { "@type": "ImageObject", "url": "https://projectlearners.netlify.app/favicon.svg" },
-      "description": "A digital ecosystem for modern self-education teaching Life Skills, Mental Health, and Meditation.",
+      "description": "A digital ecosystem for modern self-education teaching Life Skills, Mental Health, and Meditation. A companion to formal education, not a replacement.",
       "slogan": "We don't just study to pass the test; we build the skills to master the journey.",
       "foundingDate": "2023",
       "areaServed": "Worldwide",
-      "sameAs": ["https://www.instagram.com/projectlearners.me.me"],
+      "sameAs": [
+        "https://www.instagram.com/projectlearners.me/",
+        "https://www.youtube.com/@projectlearners"
+      ],
       "knowsAbout": ["Life Skills","Mental Health","Meditation","Emotional Intelligence","Mindfulness","Discipline","Money Management","Communication Skills","Anxiety Management","Breathwork","Metacognition","Habit Formation"],
       "contactPoint": { "@type": "ContactPoint", "contactType": "customer support", "email": "hello@projectlearners.netlify.app", "availableLanguage": ["English"] }
     },
@@ -98,6 +103,7 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
+        { "@type": "Question", "name": "Is Project Learners against traditional education?", "acceptedAnswer": { "@type": "Answer", "text": "No. Project Learners is not against school. We respect teachers, curriculums, and the fundamentals school teaches. We exist to finish the job — covering the life skills, mental health literacy, and meditation practice that school didn't have the hours for. Our material is designed as a companion layer, not a replacement." } },
         { "@type": "Question", "name": "What is Project Learners?", "acceptedAnswer": { "@type": "Answer", "text": "Project Learners is a free real-world education platform that teaches the three things school skips: life skills (money, communication, discipline), mental health (anxiety, resilience, emotional intelligence), and meditation (5-minute daily mindfulness). It is built for students and young adults who want practical growth, not theory." } },
         { "@type": "Question", "name": "What are the three pillars of Project Learners?", "acceptedAnswer": { "@type": "Answer", "text": "The three pillars are Life Skills, Mental Health, and Meditation. Life Skills covers money, communication, discipline, and emotional intelligence. Mental Health covers anxiety, resilience, and self-awareness. Meditation covers practical mindfulness you can do in 5 minutes a day." } },
         { "@type": "Question", "name": "Is Project Learners free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The core curriculum, newsletter, and meditation guides are free. Optional paid products exist in the shop, but the entire learning path can be completed at no cost." } },
@@ -112,11 +118,10 @@
 
 <style>
 /* ============================================================
-   PROJECT LEARNERS — DESIGN TOKENS (copy this block to every page)
+   PROJECT LEARNERS — SHARED TOKENS (identical on every page)
    Brand: Blue (trust) · Yellow (energy) · White (clarity)
    ============================================================ */
 :root{
-  /* Brand */
   --brand-blue:#1E6FD9;
   --brand-blue-light:#4A94F0;
   --brand-blue-deep:#14509E;
@@ -125,26 +130,22 @@
   --brand-yellow-soft:#FFF4CC;
   --brand-white:#FFFFFF;
 
-  /* Surfaces */
   --bg:#FFFFFF;
   --bg-soft:#F4F8FD;
   --card:#FFFFFF;
   --border:rgba(16,35,61,.10);
   --border-strong:rgba(16,35,61,.18);
 
-  /* Text */
   --text:#10233D;
   --text-muted:#4A5D75;
   --text-soft:#7A8CA3;
 
-  /* Effects */
   --shadow-sm:0 1px 2px rgba(16,35,61,.06);
   --shadow-md:0 8px 24px rgba(16,35,61,.08);
   --shadow-lg:0 20px 50px rgba(16,35,61,.12);
   --shadow-blue:0 8px 24px rgba(30,111,217,.28);
   --shadow-yellow:0 8px 24px rgba(245,179,1,.28);
 
-  /* Radius & type */
   --radius:16px;
   --radius-sm:10px;
   --font-body:'Inter',system-ui,-apple-system,sans-serif;
@@ -154,8 +155,6 @@
   --maxw:1180px;
   --ease:cubic-bezier(.22,1,.36,1);
 }
-
-/* Dark mode — navy base, not pure black (easier on the eyes) */
 [data-theme="dark"]{
   --brand-blue:#4A94F0;
   --brand-blue-light:#6FAEF5;
@@ -166,7 +165,6 @@
 
   --bg:#0E1A2B;
   --bg-soft:#13233A;
-  --card:#16284050;
   --card:#162840;
   --border:rgba(168,188,212,.16);
   --border-strong:rgba(168,188,212,.28);
@@ -277,9 +275,7 @@ ul{margin:0;padding:0}
 }
 :focus-visible{outline:3px solid var(--brand-blue);outline-offset:3px;border-radius:4px}
 
-/* ============================================================
-   CURSOR / PROGRESS (decorative)
-   ============================================================ */
+/* Cursor / progress */
 .cursor,.cursor-ring{
   position:fixed;top:0;left:0;pointer-events:none;z-index:9998;
   border-radius:50%;transform:translate(-50%,-50%);
@@ -317,12 +313,14 @@ ul{margin:0;padding:0}
   transition:color .2s;position:relative;
 }
 .nav-links a:hover{color:var(--brand-blue)}
+.nav-links a[aria-current="page"]{color:var(--brand-blue);font-weight:600}
 .nav-links a::after{
   content:"";position:absolute;left:0;bottom:-6px;
   width:0;height:2px;background:var(--brand-yellow);
   transition:width .25s var(--ease);
 }
-.nav-links a:hover::after{width:100%}
+.nav-links a:hover::after,
+.nav-links a[aria-current="page"]::after{width:100%}
 .nav-actions{display:flex;align-items:center;gap:.75rem}
 .theme-toggle{
   width:38px;height:38px;border-radius:50%;
@@ -395,6 +393,24 @@ ul{margin:0;padding:0}
   color:var(--text);
 }
 .quick-answer strong{color:var(--brand-blue-deep)}
+
+/* Stance note in hero */
+.hero-note{
+  display:inline-block;
+  margin-top:1rem;
+  padding:.55rem .9rem;
+  font-size:.82rem;
+  line-height:1.55;
+  color:var(--text-muted);
+  background:var(--bg-soft);
+  border:1px solid var(--border);
+  border-left:3px solid var(--brand-yellow);
+  border-radius:0 8px 8px 0;
+  max-width:560px;
+}
+.hero-note strong{color:var(--brand-blue-deep);font-weight:700}
+.hero-note em{color:var(--text);font-style:italic}
+
 .hero-cta{display:flex;gap:.9rem;margin-top:1.75rem;flex-wrap:wrap}
 .hero-stats{
   display:flex;gap:2.5rem;margin-top:2.75rem;
@@ -504,6 +520,30 @@ ul{margin:0;padding:0}
 }
 .who-list li:hover{border-color:var(--brand-blue);transform:translateX(4px)}
 .who-list strong{color:var(--brand-blue-deep)}
+
+/* ============================================================
+   STANCE (Not anti-school statement)
+   ============================================================ */
+.stance{
+  padding:5rem 0;
+  background:linear-gradient(135deg,
+    color-mix(in srgb,var(--brand-blue) 6%,var(--bg)),
+    color-mix(in srgb,var(--brand-yellow) 6%,var(--bg)));
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.stance .container-narrow{text-align:center}
+.stance h2{
+  font-size:clamp(1.7rem,3.6vw,2.4rem);
+  margin-bottom:1.25rem;
+}
+.stance p{
+  color:var(--text-muted);
+  font-size:1.02rem;
+  line-height:1.75;
+  max-width:620px;
+  margin:0 auto;
+}
 
 /* ============================================================
    QUOTE
@@ -624,6 +664,13 @@ footer{
 }
 .footer-brand .logo-img{width:30px;height:30px}
 .footer-blurb{color:#A8C2E0;font-size:.9rem;max-width:300px;line-height:1.6}
+.footer-stance{
+  margin-top:.75rem;
+  font-size:.78rem;
+  color:#A8C2E0;
+  line-height:1.55;
+  max-width:300px;
+}
 .footer-col h5{
   font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;
   color:var(--brand-yellow-light);margin-bottom:1rem;
@@ -654,7 +701,7 @@ footer{
    ============================================================ */
 @media (max-width:960px){
   .hero{grid-template-columns:1fr;padding-top:3rem;text-align:center}
-  .hero-copy > p,.quick-answer{margin-left:auto;margin-right:auto}
+  .hero-copy > p,.quick-answer,.hero-note{margin-left:auto;margin-right:auto}
   .hero-cta{justify-content:center}
   .hero-stats{justify-content:center;gap:2rem}
   .hero-visual{order:-1}
@@ -706,18 +753,18 @@ footer{
 
 <!-- NAV -->
 <header class="nav">
-  <a href="index.html" class="brand" aria-label="Project Learners home">
+  <a href="/" class="brand" aria-label="Project Learners home">
     <img src="https://projectlearners.netlify.app/favicon.svg" alt="" class="logo-img" width="34" height="34" decoding="async">
     <span>Project Learners</span>
   </a>
 
   <nav class="nav-links" aria-label="Primary">
-    <a href="curriculum.html">Curriculum</a>
-    <a href="podcast.html">Podcast</a>
-    <a href="shop.html">Shop</a>
-    <a href="community.html">Community</a>
-    <a href="blog.html">Blog</a>
-    <a href="about.html">About</a>
+    <a href="/curriculum">Curriculum</a>
+    <a href="/podcast">Podcast</a>
+    <a href="/shop">Shop</a>
+    <a href="/community">Community</a>
+    <a href="/blog">Blog</a>
+    <a href="/about">About</a>
   </nav>
 
   <div class="nav-actions">
@@ -731,12 +778,12 @@ footer{
 
 <!-- MOBILE MENU -->
 <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile" hidden>
-  <a href="curriculum.html">Curriculum</a>
-  <a href="podcast.html">Podcast</a>
-  <a href="shop.html">Shop</a>
-  <a href="community.html">Community</a>
-  <a href="blog.html">Blog</a>
-  <a href="about.html">About</a>
+  <a href="/curriculum">Curriculum</a>
+  <a href="/podcast">Podcast</a>
+  <a href="/shop">Shop</a>
+  <a href="/community">Community</a>
+  <a href="/blog">Blog</a>
+  <a href="/about">About</a>
 </nav>
 
 <main id="main">
@@ -756,12 +803,17 @@ footer{
 
     <p>School prepared you for exams. It didn't prepare you for rent, relationships, anxiety, or the 3 a.m. spiral. This is the education for the exam called <strong>life</strong> — built for students and young adults who want to become 1% better, every single day.</p>
 
+    <p class="hero-note">
+      <strong>Note:</strong> We're not against school — we're <em>for</em> finishing the job.
+      This is the practical layer school didn't have room for.
+    </p>
+
     <div class="hero-cta">
       <a href="#join" class="btn btn-primary">
         Start Learning Free
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
-      <a href="curriculum.html" class="btn btn-ghost">See the full curriculum</a>
+      <a href="/curriculum" class="btn btn-ghost">See the full curriculum</a>
     </div>
 
     <div class="hero-stats" aria-label="Platform at a glance">
@@ -831,7 +883,7 @@ footer{
           <h3 id="pillar-life-title">Life Skills</h3>
           <p>Life skills are the everyday abilities school never grades: managing money, communicating clearly, building discipline, and reading your own emotions. We teach them through concrete systems — budgeting frameworks, conflict scripts, and habit loops — not motivational quotes.</p>
         </div>
-        <a href="curriculum.html#life" class="cta-link">Explore the Life Skills curriculum →</a>
+        <a href="/curriculum#life" class="cta-link">Explore the Life Skills curriculum →</a>
       </article>
 
       <article class="pillar pillar-mind reveal d1" aria-labelledby="pillar-mind-title">
@@ -841,7 +893,7 @@ footer{
           <h3 id="pillar-mind-title">Mental Health</h3>
           <p>Mental health is not the absence of struggle — it is the skill of navigating it. You'll learn what anxiety actually does in the body, how cognitive reframing works, and how to build resilience without toxic positivity. This is literacy, not therapy.</p>
         </div>
-        <a href="curriculum.html#mental" class="cta-link cta-link-royal">Explore the Mental Health curriculum →</a>
+        <a href="/curriculum#mental" class="cta-link cta-link-royal">Explore the Mental Health curriculum →</a>
       </article>
 
       <article class="pillar pillar-zen reveal d2" aria-labelledby="pillar-zen-title">
@@ -851,7 +903,7 @@ footer{
           <h3 id="pillar-zen-title">Meditation</h3>
           <p>Meditation is attention training, not mysticism. In 5 minutes a day, you can lower stress reactivity, sharpen focus, and reconnect with the present moment. We teach breath-based practices built for busy, distracted minds — no incense required.</p>
         </div>
-        <a href="curriculum.html#meditation" class="cta-link">Explore the Meditation curriculum →</a>
+        <a href="/curriculum#meditation" class="cta-link">Explore the Meditation curriculum →</a>
       </article>
     </div>
   </div>
@@ -868,6 +920,17 @@ footer{
       <li><strong>Young professionals</strong> who want discipline and emotional intelligence without the guru-speak.</li>
       <li><strong>Parents and educators</strong> looking for a practical life-skills curriculum to share.</li>
     </ul>
+  </div>
+</section>
+
+<!-- STANCE — Not anti-school -->
+<section class="stance" aria-labelledby="stance-title">
+  <div class="container-narrow reveal">
+    <span class="eyebrow">Our position</span>
+    <h2 id="stance-title">We're not against school. We're pro-<span class="highlight">life</span>.</h2>
+    <p>
+      School gave you 13 years of math, science, and literature — and we respect that. It also gave you a system built for exams, not for rent, relationships, or the 3 a.m. spiral. We don't replace teachers; we finish what the curriculum didn't have room for. Think of Project Learners as the companion layer: same rigor, different subject. If a school adopts our material, we call that a win — not a threat.
+    </p>
   </div>
 </section>
 
@@ -890,6 +953,11 @@ footer{
 
     <div class="faq-list">
       <details class="faq-item reveal" open>
+        <summary>Is Project Learners against traditional education?</summary>
+        <p class="faq-answer">No. Project Learners is not against school. We respect teachers, curriculums, and the fundamentals school teaches. We exist to finish the job — covering the life skills, mental health literacy, and meditation practice that school didn't have the hours for. Our material is designed as a companion layer, not a replacement.</p>
+      </details>
+
+      <details class="faq-item reveal">
         <summary>What is Project Learners?</summary>
         <p class="faq-answer">Project Learners is a free real-world education platform that teaches the three things school skips: life skills (money, communication, discipline), mental health (anxiety, resilience, emotional intelligence), and meditation (5-minute daily mindfulness). It is built for students and young adults who want practical growth, not theory.</p>
       </details>
@@ -959,27 +1027,28 @@ footer{
         <span>Project Learners</span>
       </div>
       <p class="footer-blurb">Decoding what schools never taught. Real skills, real talk, real growth.</p>
+      <p class="footer-stance">Project Learners is a companion to formal education, not a replacement. We respect teachers.</p>
     </div>
 
     <div class="footer-col">
       <h5>Learn</h5>
-      <a href="curriculum.html">Curriculum</a>
-      <a href="blog.html">Blog</a>
-      <a href="podcast.html">Podcast</a>
+      <a href="/curriculum">Curriculum</a>
+      <a href="/blog">Blog</a>
+      <a href="/podcast">Podcast</a>
     </div>
 
     <div class="footer-col">
       <h5>Community</h5>
-      <a href="community.html">1% Club</a>
-      <a href="shop.html">Shop</a>
-      <a href="about.html">About</a>
+      <a href="/community">1% Club</a>
+      <a href="/shop">Shop</a>
+      <a href="/about">About</a>
     </div>
 
     <div class="footer-col">
       <h5>Connect</h5>
-      <a href="https://www.instagram.com/projectlearners.me.me" rel="noopener" target="_blank">Instagram</a>
+      <a href="https://www.instagram.com/projectlearners.me/" rel="noopener" target="_blank">Instagram</a>
       <a href="#" aria-disabled="true" tabindex="-1">Twitter / X</a>
-      <a href="#" aria-disabled="true" tabindex="-1">YouTube</a>
+      <a href="https://www.youtube.com/@projectlearners" rel="noopener" target="_blank">YouTube</a>
     </div>
   </div>
 
